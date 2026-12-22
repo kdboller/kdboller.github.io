@@ -3,7 +3,7 @@
 <article class="project-card">
   {{- if $page.Params.image }}
   <a href="{{ $page.Params.image }}" class="glightbox project-thumbnail-wrap" data-description="{{ $page.Title }}">
-    <img src="{{ $page.Params.image }}" alt="{{ $page.Title }}" class="project-thumbnail">
+    <img src="{{ $page.Params.image }}" alt="{{ $page.Title }}" class="project-thumbnail"{{ with $page.Params.imagePosition }} style="object-position: {{ . }}"{{ end }}>
   </a>
   {{- end }}
   <details{{ if $open }} open{{ end }}>
