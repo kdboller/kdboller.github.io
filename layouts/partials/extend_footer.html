@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', function () {
     a.appendChild(img);
   });
 
-  GLightbox({ touchNavigation: true });
+  // With a mouse, keep images fitted to the window: no jump to full size on a second click.
+  var hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  GLightbox({ touchNavigation: true, zoomable: !hasMouse });
 });
 </script>

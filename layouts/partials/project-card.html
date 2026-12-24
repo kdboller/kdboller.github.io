@@ -3,7 +3,7 @@
 <article class="project-card">
   {{- if $page.Params.image }}
   <a href="{{ $page.Params.image }}" class="glightbox project-thumbnail-wrap" data-description="{{ $page.Title }}">
-    <img src="{{ $page.Params.image }}" alt="{{ $page.Title }}" class="project-thumbnail"{{ with $page.Params.imagePosition }} style="object-position: {{ . }}"{{ end }}>
+    <img src="{{ $page.Params.image }}" alt="{{ $page.Title }}" class="project-thumbnail"{{ with $page.Params.imagePosition }} style="object-position: {{ . }}"{{ end }}{{ if $page.Params.imageResponsive }}{{ partial "image-srcset.html" (dict "src" $page.Params.image "sizes" "(min-width: 769px) 720px, calc(100vw - 28px)" "widths" (slice 360 720 1080 1440)) }}{{ end }}>
   </a>
   {{- end }}
   <details{{ if $open }} open{{ end }}>

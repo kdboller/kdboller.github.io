@@ -3,13 +3,31 @@
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
     <h1 class="post-title">{{ .Title }}</h1>
-    <div class="post-meta">{{ .Date.Format "January 2, 2006" }}</div>
+    <div class="post-meta">{{ .Date.Format "January 2, 2006" }}{{ with .Params.updated }} &middot; Updated {{ (time.AsTime .).Format "January 2006" }}{{ end }}</div>
   </header>
 
   {{- if .Params.image }}
-  <a href="{{ .Params.image }}" class="glightbox" data-description="{{ .Title }}">
-    <img src="{{ .Params.image }}" alt="{{ .Title }}" class="project-hero-image">
+  <a href="{{ .Params.image }}" class="glightbox" data-description="{{ .Params.imageCaption | default .Title }}">
+    <img src="{{ .Params.image }}" alt="{{ .Params.imageAlt | default .Title }}" class="project-hero-image"{{ if .Params.imageResponsive }}{{ partial "image-srcset.html" (dict "src" .Params.image "sizes" "(min-width: 769px) 720px, calc(100vw - 28px)" "widths" (slice 360 720 1080 1440 2160)) }}{{ end }}>
   </a>
+  {{- with .Params.imageCaption }}
+  <p class="project-image-caption project-hero-caption">{{ . }}</p>
+  {{- end }}
+  {{- end }}
+
+  {{- with .Params.gallery }}
+  <div class="project-gallery">
+    {{- range . }}
+    <figure class="project-gallery-item">
+      <a href="{{ .src }}" class="glightbox" data-description="{{ .caption }}">
+        <img src="{{ .src }}" alt="{{ .alt }}" loading="lazy"{{ partial "image-srcset.html" (dict "src" .src "sizes" "(min-width: 641px) 230px, calc(100vw - 28px)" "widths" (slice 230 360 480 720 1080)) }}>
+      </a>
+      {{- with .caption }}
+      <figcaption class="project-image-caption">{{ . }}</figcaption>
+      {{- end }}
+    </figure>
+    {{- end }}
+  </div>
   {{- end }}
 
   {{- if .Content }}

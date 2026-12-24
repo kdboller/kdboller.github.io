@@ -21,7 +21,7 @@
     <div class="featured-label">Featured</div>
     {{- if .Params.image }}
     <a href="{{ .Permalink }}" class="featured-image-wrap">
-      <img src="{{ .Params.image }}" alt="{{ .Title }}" class="featured-image">
+      <img src="{{ .Params.image }}" alt="{{ .Title }}" class="featured-image"{{ with .Params.imagePosition }} style="object-position: {{ . }}"{{ end }}{{ if .Params.imageResponsive }}{{ partial "image-srcset.html" (dict "src" .Params.image "sizes" "(min-width: 641px) 300px, calc(100vw - 80px)" "widths" (slice 300 450 600 900)) }}{{ end }}>
     </a>
     {{- end }}
     <div class="featured-body">

@@ -1,30 +1,49 @@
 ---
 title: "AI-Native House Manager App (Next.js + Supabase)"
 date: 2026-06-15
-description: "Building an AI-native household management app for busy parents that learns about your family over time and drives actionable workflows rather than piecemeal outputs."
+updated: 2026-12-24
+description: "An AI-native household management app for busy parents that brings calendar, email, tasks, and utilities into one place, with answers on screen or through Claude and Gemini via MCP."
 link: ""
 linkedin: ""
 post: ""
-image: "/assets/projects/House Manager Dashboard.png"
+image: "/assets/projects/house-manager-dashboard.png"
+imagePosition: "top"
+imageResponsive: true
+imageAlt: "House Manager dashboard for a sample family. Cards show seven items needing attention, one schedule conflict, and three things waiting for review, above a seven-day schedule and a list of tasks grouped by person."
+imageCaption: "The Dashboard: what needs attention, what conflicts, and what's next. All images use sample data."
+gallery:
+  - src: "/assets/projects/house-manager-weekly-digest.png"
+    alt: "Weekly Digest for October 20 to 24 with sections for a no-school day, a vendor visit, a dentist and soccer conflict, tasks to do, and event reminders, followed by a preview of the week after."
+    caption: "The Weekly Digest: the days ahead, plus a look at the week after."
+  - src: "/assets/projects/house-manager-calendar.png"
+    alt: "Week view of the family calendar with events color-coded by category and labeled by person. A dentist appointment and soccer practice overlap on Thursday afternoon."
+    caption: "The Calendar: one color-coded view of the family's week, synced with Google Calendar."
+  - src: "/assets/projects/house-manager-utilities.png"
+    alt: "Utilities page showing a written analysis of a lower energy bill, a breakdown of electric cost into usage and price, and a chart of electric cost and usage over 24 months."
+    caption: "Utilities: what changed on the electric bill, split into usage and price."
 featured: true
-tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Claude API", "Tailwind CSS", "Vercel", "AI"]
+tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Claude API", "MCP", "Tailwind CSS", "Vercel", "AI"]
 ---
 
-Building an AI-native household management app designed for busy parents. Provides households with an intuitive application that learns more about your family and improves over time. Eliminates the setup, development, maintenance, API-cost tracking, and overall burden of building with Claude Cowork/Claude Code, while delivering a comprehensive household management solution that drives actionable workflows rather than piecemeal outputs, like an email digest of the week ahead.
+House Manager is an AI-native app that helps busy parents run a household, on screen or by asking Claude or Gemini. It brings the family's calendar, email, tasks, health visits, home and car maintenance, and utilities into one place, then shows what needs attention. It also works headless: through MCP, Claude and Gemini answer questions from the same household data, with no need to open the app.
 
-**Tech stack:** Next.js 16 (App Router), TypeScript, Supabase/Postgres, Claude API, Tailwind CSS + shadcn/ui, deployed on Vercel. Claude API calls run server-side.
+**What House Manager does today:**
 
-**Applied AI features:**
+- **Dashboard:** shows what needs attention, schedule conflicts, items waiting for review, and the next seven days
+- **Calendar:** syncs both ways with Google Calendar, and also brings in school calendars, team schedules from third-party apps, and activity schedules
+- **Schedule conflicts:** code, not an AI model, finds overlapping events for the same person, back-to-back events in different places, and events that fall during a trip
+- **Email triage:** works through Gmail integration, and Claude reads only the senders a household opts in, plus any single email someone chooses to triage. It summarizes, pulls out key details, presents events and tasks to create, and can draft replies
+- **Weekly Digest:** weekly cron updates key items to know about for the next week, with a higher-level summary of the week after. Items of note include days off school, vendor visits, conflicts, and tasks. Runs every Sunday evening and on demand
+- **Claude and Gemini connection:** through MCP, an open standard for connecting AI assistants to outside data and tools, either assistant can answer questions from the household's own data, manage tasks, and book health appointments
+- **Utilities analysis:** code compares each bill with the same period last year and splits electric and gas cost changes into usage and price. Claude then explains the result in a few sentences
+- **Family records:** health visits, activities, pets, cars, home maintenance, and vendors each keep their own history and upcoming dates. When a health visit is overdue or coming due but not on the calendar, the app shows a reminder to book it, based on the last visit and how often that visit should happen
+- **Human in the loop:** email replies stay drafts until someone sends them. When an assistant books an appointment, it shows a preview and asks for a yes before saving
 
-- **Agent email triage:** Gmail integration with a per-sender monitoring gate. Claude triages opted-in senders: summarizes, extracts structured data, classifies, drafts replies, and surfaces everything in an Action Needed queue
-- **Family context layer:** Server function assembles a structured prompt block from the DB for Claude API calls. Structured context upfront means outputs are more deterministic and consistent across features
-- **Skill-based AI behaviors:** AI tasks (weekly digest generation, email triage, assistant Q&A) are encoded as versioned skill files that capture domain rules and edge cases. Skills define the expected behavior and are independently improvable without touching application code
-- **Week-ahead digest:** AI-generated "Next Two Weeks" summary card surfaces upcoming health appointments, school events, vendor visits, and tasks. Refreshable on demand
-- **Draft → Approve → Act pattern:** The AI never takes unilateral action. The focus is on keeping humans in the loop before anything is sent or committed
-- **Telemetry on every AI call:** input_tokens, output_tokens, cache_read_tokens, latency_ms, and prompt_version captured per feature at build time. Usage tab shows API cost by day, supporting per-feature cost tracking and prompt regression debugging
+**How it's built:**
 
-**Key technical work:**
+- **Family context:** household details are assembled from the database and given to Claude, so its output reflects who is in the family
+- **Skill files:** rules for email triage, calendar classification, and the digest live in versioned text files, so they can be improved without changing application code
+- **AI cost tracking:** tokens, response time, and prompt version are logged for the app's AI calls, with a usage page that shows cost
+- **Release process:** automated tests run before every push, with separate staging and production databases
 
-- 8-module app: Dashboard, Email Triage, Kids Health, Car Maintenance, Home Vendors, Utilities, Pets, and a Calendar screen (FullCalendar supporting different school feeds)
-- 40+ table Postgres schema in Supabase, including staging/prod split via Supabase CLI with a migration workflow
-- Deployed to Vercel with feature-branch workflow
+**Tech stack:** Next.js 16 (App Router), React 19, TypeScript, Supabase/Postgres, Claude API, Vercel AI Gateway, MCP, Google Calendar and Gmail APIs, Tailwind CSS, shadcn/ui, Recharts, FullCalendar, deployed on Vercel. The app's Claude API calls run server-side.

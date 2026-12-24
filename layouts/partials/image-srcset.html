@@ -1,0 +1,19 @@
+{{- /* Returns srcset, sizes, width and height attributes for an image in static/assets.
+       Args: src, sizes, widths. */ -}}
+{{- $attrs := "" -}}
+{{- $img := resources.Get .src -}}
+{{- if not $img -}}
+  {{- errorf "image-srcset: %q not found in static/assets" .src -}}
+{{- else -}}
+  {{- $srcset := slice -}}
+  {{- range .widths -}}
+    {{- if lt . $img.Width -}}
+      {{- $r := $img.Resize (printf "%dx Lanczos" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $srcset -}}
+    {{- $attrs = printf " srcset=%q sizes=%q width=\"%d\" height=\"%d\"" (delimit $srcset ", ") .sizes $img.Width $img.Height -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($attrs | safeHTMLAttr) -}}

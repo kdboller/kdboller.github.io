@@ -68,3 +68,12 @@ buildExpired = false
       unsafe = true
   [markup.highlight]
     noClasses = false
+
+# Lets templates resize images stored in static/assets (see layouts/partials/image-srcset.html).
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/assets"
+    target = "assets/assets"
